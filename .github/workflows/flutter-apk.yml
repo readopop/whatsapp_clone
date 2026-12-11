@@ -32,9 +32,9 @@ jobs:
           flutter-version: '3.x'
           channel: 'stable'
 
-      # Generate any missing Android platform files and the Gradle wrapper.
-      - name: Generate Android platform scaffolding
-        run: flutter create --platforms=android --org com.example --project-name whatsapp_clone --overwrite .
+      # Generate only missing Android files; do not overwrite pinned Gradle config.
+      - name: Generate missing Android platform files
+        run: flutter create --platforms=android --org com.example --project-name whatsapp_clone .
 
       - name: Get Flutter Dependencies
         run: flutter pub get
