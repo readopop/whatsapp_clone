@@ -1,9 +1,7 @@
 # Workflow name
 name: Flutter Per ABI APK Build
 
-# Controls when the workflow will run
 on:
-  # Triggers the workflow on push or pull request events to the 'main' or 'master' branch
   push:
     branches:
       - main
@@ -12,8 +10,6 @@ on:
     branches:
       - main
       - master
-
-  # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
 jobs:
@@ -35,6 +31,10 @@ jobs:
         with:
           flutter-version: '3.x'
           channel: 'stable'
+
+      # Generate any missing Android platform files and the Gradle wrapper.
+      - name: Generate Android platform scaffolding
+        run: flutter create --platforms=android --org com.example --project-name whatsapp_clone --overwrite .
 
       - name: Get Flutter Dependencies
         run: flutter pub get
