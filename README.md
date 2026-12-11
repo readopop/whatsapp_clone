@@ -2,25 +2,45 @@
 
 A Flutter UI recreation of the supplied WhatsApp chat screenshot.
 
-## Included screen
+## Project contents
 
-- Dark WhatsApp-style app bar for **Baby Anty**
-- Date pill: **16 July 2024**
-- Encryption information notices
-- Deleted-message bubble with timestamp **1:59 pm**
-- Bottom message composer and green microphone button
+- `lib/main.dart` — chat screen UI
+- `pubspec.yaml` — Flutter package configuration
+- `analysis_options.yaml` — Dart lint configuration
+- `android/` — Android app and Gradle configuration
 
-> The weekday label is kept as shown in the reference screenshot (**Wednesday**), although 16 July 2024 was a Tuesday.
+This repository targets **Android only**. No iOS project is included.
+
+## Requirements
+
+- Flutter SDK (stable)
+- Android Studio / Android SDK
+- An Android emulator or physical Android device
 
 ## Run
 
-Create a Flutter project, then copy this repository's `lib/main.dart` into its `lib/main.dart` file:
+From the repository root:
 
 ```bash
-flutter create whatsapp_clone
-cd whatsapp_clone
-# Replace lib/main.dart with this repository's lib/main.dart
+flutter pub get
 flutter run
 ```
 
-This is a static UI replica. The header icons, composer, and microphone are visual only; messaging, calls, and attachments are not implemented.
+If your local Flutter SDK requests missing Gradle wrapper files, generate the platform wrapper files with:
+
+```bash
+flutter create --platforms=android .
+```
+
+Then run `flutter pub get` and `flutter run`.
+
+## Screenshot details recreated
+
+- Contact name: **Baby Anty**
+- Date pill: **16 July 2024**
+- Weekday label: **Wednesday** (kept exactly as shown in the reference)
+- Two end-to-end encryption notices
+- Deleted-message bubble with time **1:59 pm**
+- Dark chat header and bottom composer with green microphone button
+
+This is a static UI replica. Chat, call, attachment, camera, and microphone actions are visual only.
