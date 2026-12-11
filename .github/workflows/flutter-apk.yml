@@ -32,9 +32,13 @@ jobs:
           flutter-version: '3.x'
           channel: 'stable'
 
-      # Generate only missing Android files; do not overwrite pinned Gradle config.
-      - name: Generate missing Android platform files
-        run: flutter create --platforms=android --org com.example --project-name whatsapp_clone .
+      # Generate the Gradle wrapper and Android platform files.
+      - name: Generate Android platform scaffolding
+        run: flutter create --platforms=android --org com.example --project-name whatsapp_clone --overwrite .
+
+      # Keep the repository's compatible AGP, Kotlin and Gradle versions.
+      - name: Restore pinned Android Gradle configuration
+        run: git checkout -- android/build.gradle android/gradle.properties android/settings.gradle android/app/build.gradle android/gradle/wrapper/gradle-wrapper.properties
 
       - name: Get Flutter Dependencies
         run: flutter pub get
